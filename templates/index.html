@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novos Veículos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">Novos<em style="color:var(--accent)">V</em> <span>VEÍCULOS</span></div>
+    <nav>
+      <button class="active" onclick="showSection('catalogo', this)">🚗 <span>Catálogo</span></button>
+      <button onclick="showSection('cadastro', this)">➕ <span>Cadastrar</span></button>
+      <button onclick="showSection('compra', this)">🛒 <span>Comprar</span></button>
+      <button onclick="showSection('rede', this)">🏢 <span>Rede</span></button>
+      <button onclick="showSection('padroes', this)">⚙️ <span>Padrões</span></button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <div id="hero" style="display:block;">
+    <div class="hero">
+      <div class="hero-tag">SISTEMA DE COMPRA E VENDA</div>
+      <h1>NOVOS<br><em>VEÍCULOS</em></h1>
+      <p>Plataforma completa construída com Design Patterns: Builder, Composite, Facade e Adapter integrados em uma
+        aplicação Flask.</p>
+      <button class="btn btn-primary" onclick="showSection('catalogo', document.querySelector('nav button'))">
+        Ver Catálogo →
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+     SEÇÃO 1 — CATÁLOGO (Builder)
+══════════════════════════════════════════ -->
+  <section id="catalogo" class="active">
+    <div class="section-title">Catálogo</div>
+    <div class="section-sub">PADRÃO BUILDER — Veículos construídos passo a passo com configurações personalizadas</div>
+    <div id="cards-container" class="cards-grid">
+      <div style="grid-column:1/-1; text-align:center; padding:3rem; color:var(--text-muted);">
+        <div class="spinner"></div>
+        <p style="margin-top:1rem;">Carregando catálogo...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     SEÇÃO 2 — CADASTRO (Builder)
+══════════════════════════════════════════ -->
+  <section id="cadastro">
+    <div class="section-title">Cadastrar Veículo</div>
+    <div class="section-sub">PADRÃO BUILDER — Monte um veículo configurando cada atributo separadamente</div>
+
+    <div class="form-card">
+      <h3>🔧 Dados Principais</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Marca</label>
+          <input id="c-marca" type="text" placeholder="Ex: Toyota" />
+        </div>
+        <div class="form-group">
+          <label>Modelo</label>
+          <input id="c-modelo" type="text" placeholder="Ex: Corolla" />
+        </div>
+        <div class="form-group">
+          <label>Ano</label>
+          <input id="c-ano" type="number" value="2025" min="2000" max="2030" />
+        </div>
+        <div class="form-group">
+          <label>Cor</label>
+          <input id="c-cor" type="text" placeholder="Ex: Branco" />
+        </div>
+        <div class="form-group">
+          <label>Combustível</label>
+          <select id="c-combustivel">
+            <option>Flex</option>
+            <option>Gasolina</option>
+            <option>Álcool</option>
+            <option>Elétrico</option>
+            <option>Híbrido</option>
+            <option>Turbo Flex</option>
+            <option>Diesel</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Câmbio</label>
+          <select id="c-cambio">
+            <option>Automático</option>
+            <option>Manual</option>
+            <option>CVT</option>
+            <option>Automatizado</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preço (R$)</label>
+          <input id="c-preco" type="number" placeholder="150000" min="0" />
+        </div>
+        <div class="form-group">
+          <label>Quilometragem</label>
+          <input id="c-km" type="number" value="0" min="0" />
+        </div>
+        <div class="form-group full">
+          <label>Opcionais (separados por vírgula)</label>
+          <input id="c-opcionais" type="text" placeholder="Teto Solar, Câmera de Ré, Banco em Couro" />
+        </div>
+        <div class="form-group full">
+          <label>Descrição</label>
+          <textarea id="c-descricao" placeholder="Descreva o veículo..."></textarea>
+        </div>
+      </div>
+      <div style="margin-top:1.5rem;">
+        <button class="btn btn-primary" onclick="cadastrarVeiculo()">Cadastrar Veículo</button>
+      </div>
+      <div id="cadastro-result"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     SEÇÃO 3 — COMPRA (Facade + Adapter)
+══════════════════════════════════════════ -->
+  <section id="compra">
+    <div class="section-title">Finalizar Compra</div>
+    <div class="section-sub">PADRÃO FACADE — Um único ponto de entrada orquestra crédito, estoque, documentação e
+      pagamento</div>
+
+    <!-- Simulador de financiamento -->
+    <div class="form-card">
+      <h3>📊 Simulador de Financiamento</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Valor do Veículo (R$)</label>
+          <input id="sim-valor" type="number" placeholder="150000" />
+        </div>
+        <div class="form-group">
+          <label>Modalidade</label>
+          <select id="sim-modalidade">
+            <option value="à vista">À Vista</option>
+            <option value="financiamento" selected>Financiamento</option>
+            <option value="consórcio">Consórcio</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Número de Parcelas</label>
+          <select id="sim-parcelas">
+            <option value="12">12x</option>
+            <option value="24">24x</option>
+            <option value="36">36x</option>
+            <option value="48" selected>48x</option>
+            <option value="60">60x</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:1rem;">
+        <button class="btn btn-outline btn-sm" onclick="simularFinanciamento()">Simular</button>
+      </div>
+      <div id="sim-result"></div>
+    </div>
+
+    <!-- Formulário de compra -->
+    <div class="form-card">
+      <h3>🛒 Dados da Compra</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nome Completo</label>
+          <input id="comp-nome" type="text" placeholder="João da Silva" />
+        </div>
+        <div class="form-group">
+          <label>CPF</label>
+          <input id="comp-cpf" type="text" placeholder="000.000.000-00" maxlength="14" />
+        </div>
+        <div class="form-group">
+          <label>Renda Mensal (R$)</label>
+          <input id="comp-renda" type="number" placeholder="5000" />
+        </div>
+        <div class="form-group">
+          <label>ID do Veículo</label>
+          <input id="comp-veiculo-id" type="text" placeholder="1" />
+        </div>
+        <div class="form-group">
+          <label>Preço do Veículo (R$)</label>
+          <input id="comp-preco" type="number" placeholder="150000" />
+        </div>
+        <div class="form-group">
+          <label>Modalidade</label>
+          <select id="comp-modalidade">
+            <option value="à vista">À Vista</option>
+            <option value="financiamento" selected>Financiamento</option>
+            <option value="consórcio">Consórcio</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Parcelas</label>
+          <select id="comp-parcelas">
+            <option value="1">1x (À Vista)</option>
+            <option value="12">12x</option>
+            <option value="24">24x</option>
+            <option value="36">36x</option>
+            <option value="48" selected>48x</option>
+            <option value="60">60x</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:1.5rem;">
+        <button class="btn btn-primary" onclick="finalizarCompra()">Finalizar Compra</button>
+      </div>
+      <div id="compra-result"></div>
+    </div>
+
+    <!-- Adapter Demo -->
+    <div class="form-card">
+      <h3>🔌 Gateway de Pagamento <small
+          style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--text-muted);letter-spacing:0.1em;">PADRÃO
+          ADAPTER</small></h3>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem;">
+        Diferentes gateways com APIs incompatíveis são adaptados para uma interface única.
+      </p>
+      <div class="gateway-toggle">
+        <button class="gateway-btn selected" id="gw-mp" onclick="selectGateway('mercadopago')">MercadoPago</button>
+        <button class="gateway-btn" id="gw-ps" onclick="selectGateway('pagseguro')">PagSeguro</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Valor (R$)</label>
+          <input id="gw-valor" type="number" placeholder="50000" />
+        </div>
+        <div class="form-group">
+          <label>Descrição</label>
+          <input id="gw-desc" type="text" value="Compra de veículo" />
+        </div>
+      </div>
+      <div style="margin-top:1rem;">
+        <button class="btn btn-outline btn-sm" onclick="testarGateway()">Testar Pagamento</button>
+      </div>
+      <div id="gw-result"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     SEÇÃO 4 — REDE (Composite)
+══════════════════════════════════════════ -->
+  <section id="rede">
+    <div class="section-title">Rede de Filiais</div>
+    <div class="section-sub">PADRÃO COMPOSITE — Filiais individuais e grupos tratados de forma uniforme e recursiva
+    </div>
+
+    <div class="rede-stats" id="rede-stats">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-veiculos">—</div>
+        <div class="stat-label">Veículos na Rede</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-filiais">—</div>
+        <div class="stat-label">Filiais Ativas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-fat">—</div>
+        <div class="stat-label">Faturamento Potencial</div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>🏢 Filiais da Rede</h3>
+      <div id="filiais-list" class="filial-list">
+        <div style="color:var(--text-muted);text-align:center;padding:1.5rem;">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     SEÇÃO 5 — PADRÕES
+══════════════════════════════════════════ -->
+  <section id="padroes">
+    <div class="section-title">Design Patterns</div>
+    <div class="section-sub">Quatro padrões de projeto integrados na aplicação</div>
+
+    <div class="patterns-grid">
+      <div class="pattern-card" data-pattern="B">
+        <div class="pattern-badge badge-criacional">CRIACIONAL</div>
+        <div class="pattern-name">Builder</div>
+        <div class="pattern-desc">
+          Separa a construção de um objeto complexo da sua representação.
+          Permite criar veículos configurando cada atributo individualmente —
+          marca, modelo, ano, cor, câmbio, opcionais — de forma fluente e controlada,
+          sem construtores com dezenas de parâmetros.
+        </div>
+        <div class="pattern-code">
+          builder.set_marca("Toyota")<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.set_modelo("Corolla")<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.set_ano(2025)<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.add_opcional("Teto Solar")<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.build()
+        </div>
+      </div>
+
+      <div class="pattern-card" data-pattern="C">
+        <div class="pattern-badge badge-estrutural">ESTRUTURAL</div>
+        <div class="pattern-name">Composite</div>
+        <div class="pattern-desc">
+          Organiza objetos em estruturas de árvore para representar hierarquias.
+          Filiais individuais e redes de filiais implementam a mesma interface —
+          qualquer nó da árvore calcula total de veículos e faturamento
+          da mesma forma, recursivamente.
+        </div>
+        <div class="pattern-code">
+          rede.get_total_veiculos() # 8<br>
+          filial_sp.get_total_veiculos() # 3<br>
+          # Interface idêntica, comportamento<br>
+          # diferente por composição
+        </div>
+      </div>
+
+      <div class="pattern-card" data-pattern="F">
+        <div class="pattern-badge badge-estrutural">ESTRUTURAL</div>
+        <div class="pattern-name">Facade</div>
+        <div class="pattern-desc">
+          Fornece uma interface simplificada para um conjunto de subsistemas complexos.
+          O processo de compra envolve 5 subsistemas (crédito, documentação, estoque,
+          financeiro, notificação). O Facade expõe apenas finalizar_compra() para
+          o cliente.
+        </div>
+        <div class="pattern-code">
+          facade.finalizar_compra(<br>
+          &nbsp;&nbsp;nome, cpf, renda,<br>
+          &nbsp;&nbsp;veiculo_id, preco,<br>
+          &nbsp;&nbsp;modalidade, parcelas<br>
+          ) # 5 subsistemas orquestrados
+        </div>
+      </div>
+
+      <div class="pattern-card" data-pattern="A">
+        <div class="pattern-badge badge-estrutural">ESTRUTURAL</div>
+        <div class="pattern-name">Adapter</div>
+        <div class="pattern-desc">
+          Converte a interface de uma classe para outra esperada pelo sistema.
+          PagSeguro e MercadoPago têm APIs completamente diferentes (nomes em inglês,
+          valores em centavos, campos próprios). O Adapter normaliza tudo para a
+          interface interna GatewayPagamentoInterface.
+        </div>
+        <div class="pattern-code">
+          gateway = GatewayFactory.criar("pagseguro")<br>
+          gateway.efetuar_pagamento(valor, desc)<br>
+          # Mesma interface para qualquer gateway<br>
+          # A API do SDK fica escondida no Adapter
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal de detalhes do veículo -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+    <div class="modal" id="modal-content">
+      <div class="modal-header">
+        <div>
+          <div class="card-marca" id="modal-marca"></div>
+          <h2 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:0.04em;" id="modal-titulo"></h2>
+        </div>
+        <button class="modal-close"
+          onclick="document.getElementById('modal-overlay').classList.remove('open')">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  
+</body>
+
+</html>

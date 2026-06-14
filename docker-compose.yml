@@ -1,0 +1,89 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: novos_veiculos_postgres
+    environment:
+      POSTGRES_DB: novos_veiculos
+      POSTGRES_USER: novos_user
+      POSTGRES_PASSWORD: novos_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U novos_user -d novos_veiculos"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build: .
+    container_name: novos_veiculos_web
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_ENV: production
+      PYTHONUNBUFFERED: "1"
+      PORT: "5000"
+      DATABASE_URL: postgresql://novos_user:novos_pass@postgres:5432/novos_veiculos
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  catalogo-api:
+    build: .
+    container_name: novos_veiculos_catalogo
+    command: gunicorn microsservicos.catalogo_service:app --bind 0.0.0.0:5001 --workers 1
+    ports:
+      - "5001:5001"
+    environment:
+      PORT: "5001"
+    profiles:
+      - microsservicos
+
+  compras-api:
+    build: .
+    container_name: novos_veiculos_compras
+    command: gunicorn microsservicos.compra_service:app --bind 0.0.0.0:5002 --workers 1
+    ports:
+      - "5002:5002"
+    environment:
+      PORT: "5002"
+    profiles:
+      - microsservicos
+
+  pagamentos-api:
+    build: .
+    container_name: novos_veiculos_pagamentos
+    command: gunicorn microsservicos.gateway_service:app --bind 0.0.0.0:5003 --workers 1
+    ports:
+      - "5003:5003"
+    environment:
+      PORT: "5003"
+    profiles:
+      - microsservicos
+
+  tests:
+    build: .
+    container_name: novos_veiculos_tests
+    command: >
+      sh -c "
+        echo '=== Executando Testes TDD (pytest) ===' &&
+        python -m pytest tests/unit/ -v --tb=short &&
+        echo '=== Executando Testes BDD (behave) ===' &&
+        python -m behave tests/bdd/features/ --no-capture
+      "
+    profiles:
+      - testing
+
+volumes:
+  postgres_data:

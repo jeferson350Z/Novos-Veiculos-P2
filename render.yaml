@@ -1,0 +1,26 @@
+databases:
+  - name: novos-veiculos-db
+    plan: free
+    databaseName: novos_veiculos
+    user: novos_user
+
+services:
+  - type: web
+    name: novos-veiculos
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: PYTHONDONTWRITEBYTECODE
+        value: "1"
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: novos-veiculos-db
+          property: connectionString

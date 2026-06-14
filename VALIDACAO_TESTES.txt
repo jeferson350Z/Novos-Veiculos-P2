@@ -1,0 +1,20 @@
+VALIDAÇÃO DA VERSÃO COM POSTGRESQL
+
+Testes unitários TDD:
+Comando: python -m pytest tests/unit/ -q
+Resultado: 75 passed
+
+Testes BDD:
+Comando: python -m behave tests/bdd/features/ --no-capture
+Resultado:
+2 features passed, 0 failed
+9 scenarios passed, 0 failed
+48 steps passed, 0 failed, 0 undefined
+
+Teste rápido da API Flask em modo memória:
+- GET /health: status ok, database memory
+- GET /api/veiculos: catálogo inicial com 6 veículos
+- POST /api/veiculos: cadastro validado com sucesso
+
+Observação:
+No Docker Compose e no Render, a aplicação usa PostgreSQL automaticamente por meio da variável DATABASE_URL.
