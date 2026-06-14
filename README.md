@@ -247,7 +247,9 @@ Também foi incluído o arquivo `render.yaml`, que facilita o deploy por Bluepri
 Depois do deploy, acessar a URL gerada pelo Render, por exemplo:
 
 ```text
-https://nome-do-seu-servico.onrender.com
+https://github.com/jeferson350Z/Novos-Veiculos-P2.git
+
+https://novos-veiculos.onrender.com
 ```
 
 Cole esse link no README antes de entregar ao professor.
